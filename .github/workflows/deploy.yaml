@@ -18,8 +18,6 @@ permissions:
 env:
   # True only for a push to main; everything else is a preview
   IS_PRODUCTION: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-  # D1 binding name declared in the wrangler config
-  D1_DATABASE_BINDING: DB
 
 jobs:
   cd:
@@ -73,14 +71,6 @@ jobs:
       # Build before migrating, so a failed build never leaves a migrated database behind
       - name: Build project
         run: pnpm build
-
-      # Production migrates the production database; previews migrate the shared preview database
-      - name: Apply migrations
-        uses: cloudflare/wrangler-action@v4
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: d1 migrations apply ${{ env.D1_DATABASE_BINDING }} ${{ env.IS_PRODUCTION == 'true' && '--remote' || '--remote --preview' }}
 
       # Production: deploy. Otherwise: create/update the branch preview.
       # gitHubToken lets wrangler-action create the GitHub deployment entry.
