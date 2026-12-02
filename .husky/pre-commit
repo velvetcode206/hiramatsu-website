@@ -1,1 +1,4 @@
-pnpm lint:fix
+#!/usr/bin/env sh
+
+# 1. Run lint fix
+pnpm exec lint-staged
