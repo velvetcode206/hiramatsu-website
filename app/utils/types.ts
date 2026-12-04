@@ -4,6 +4,8 @@ export type Art = typeof ARTS[keyof typeof ARTS]
 
 export type Locales = typeof LOCALES[keyof typeof LOCALES]
 
+export type ImageLocation = typeof IMAGE_LOCATIONS[keyof typeof IMAGE_LOCATIONS]
+
 export interface ILink {
   to: string
   name: string
@@ -15,6 +17,19 @@ export interface IMedia {
   span?: 'lg:col-span-2' | 'lg:row-span-2' | 'lg:col-span-2 lg:row-span-2'
   alt?: string
   muted?: boolean
+}
+
+export interface IImage {
+  id: string
+  src: string
+  location?: ImageLocation
+  cover?: boolean
+  alt?: Record<Locales, string>
+  text?: Record<Locales, string>
+}
+
+export interface IImageShowcase extends IImage {
+  primary?: boolean
 }
 
 export interface IImageData {

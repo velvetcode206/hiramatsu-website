@@ -90,23 +90,23 @@ export const useDataStore = defineStore(STORES.DATA, () => {
         SENSEIS.value.lucas!,
       ],
     },
-    'branch-belem': {
-      id: 'branch-belem',
-      name: 'Sede Social Paysandu',
-      main: false,
-      address: 'Av. Nª Sra. de Nazaré, 404 - Nazaré, Belém - PA, 66035-115',
-      mapSrc: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3258.464492779921!2d-48.48951792119059!3d-1.4532606840037046!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a48e8ff707bcfd%3A0xd591e0fe10197db1!2sSede%20do%20Paysandu!5e0!3m2!1sen!2sbr!4v1780261572304!5m2!1sen!2sbr',
-      mapSrcStreet: 'https://www.google.com/maps/embed?pb=!4v1780261613989!6m8!1m7!1sManMUC24MY7rdEY9BX0Gpg!2m2!1d-1.453044140885811!2d-48.4893616092976!3f146.12447701989163!4f8.176983776954529!5f0.7820865974627469',
-      details: {
-        [LOCALES.PT_BR]: '(Prédio da Sede Social Paysandu)',
-        [LOCALES.EN_US]: '(Sede Social Paysandu Building)',
-        [LOCALES.JA_JP]: '（パイサンドゥ会館）',
-      },
-      senseiIds: ['ubirajara'],
-      _senseis: [
-        SENSEIS.value.ubirajara!,
-      ],
-    },
+    // 'branch-belem': {
+    //   id: 'branch-belem',
+    //   name: 'Sede Social Paysandu',
+    //   main: false,
+    //   address: 'Av. Nª Sra. de Nazaré, 404 - Nazaré, Belém - PA, 66035-115',
+    //   mapSrc: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3258.464492779921!2d-48.48951792119059!3d-1.4532606840037046!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a48e8ff707bcfd%3A0xd591e0fe10197db1!2sSede%20do%20Paysandu!5e0!3m2!1sen!2sbr!4v1780261572304!5m2!1sen!2sbr',
+    //   mapSrcStreet: 'https://www.google.com/maps/embed?pb=!4v1780261613989!6m8!1m7!1sManMUC24MY7rdEY9BX0Gpg!2m2!1d-1.453044140885811!2d-48.4893616092976!3f146.12447701989163!4f8.176983776954529!5f0.7820865974627469',
+    //   details: {
+    //     [LOCALES.PT_BR]: '(Prédio da Sede Social Paysandu)',
+    //     [LOCALES.EN_US]: '(Sede Social Paysandu Building)',
+    //     [LOCALES.JA_JP]: '（パイサンドゥ会館）',
+    //   },
+    //   senseiIds: ['ubirajara'],
+    //   _senseis: [
+    //     SENSEIS.value.ubirajara!,
+    //   ],
+    // },
   })
 
   const CLASSES = ref<IClass[]>([
@@ -256,11 +256,184 @@ export const useDataStore = defineStore(STORES.DATA, () => {
     },
   ] as const)
 
+  const IMAGES = ref<IImage[]>([
+    {
+      id: '/home/hero.jpg',
+      src: '/home/hero.jpg',
+      location: IMAGE_LOCATIONS.HOME_HERO,
+      alt: {
+        [LOCALES.PT_BR]: 'Estudante treinando ao nascer do sol. Foto original do Gasshuku 2025. Editada com IA.',
+        [LOCALES.EN_US]: 'Samurai training at sunrise. Original photo from Gasshuku 2025. Edited with AI.',
+        [LOCALES.JA_JP]: '日の出の中で武士の訓練。合宿2025のオリジナル写真をAIで編集。',
+      },
+    },
+    {
+      id: '/home/painting.jpg',
+      src: '/home/painting.jpg',
+      location: IMAGE_LOCATIONS.HOME_PAINTING,
+      alt: {
+        [LOCALES.PT_BR]: 'Pintura floral com uma frase filosófica.',
+        [LOCALES.EN_US]: 'Floral painting with a philosophical phrase.',
+        [LOCALES.JA_JP]: '哲学的な言葉を添えた花の絵。',
+      },
+    },
+    {
+      id: '/home/school/combat.jpg',
+      src: '/home/school/combat.jpg',
+      location: IMAGE_LOCATIONS.HOME_SCHOOL,
+      alt: {
+        [LOCALES.PT_BR]: 'Demonstração de Tameshigiri. Foto original do evento Mostra Japão 2026.',
+        [LOCALES.EN_US]: 'Tameshigiri demonstration. Original photo from the Mostra Japão 2026 event.',
+        [LOCALES.JA_JP]: '試し斬りの演武。Mostra Japão 2026のイベントで撮影したオリジナル写真。',
+      },
+    },
+    {
+      id: '/home/school/demonstration.jpg',
+      src: '/home/school/demonstration.jpg',
+      location: IMAGE_LOCATIONS.HOME_SCHOOL,
+      alt: {
+        [LOCALES.PT_BR]: 'Pratica de Bojutsu. Foto original do Gasshuku 2024. Editada com IA.',
+        [LOCALES.EN_US]: 'Bōjutsu practice. Original photo from Gasshuku 2024. Edited with AI.',
+        [LOCALES.JA_JP]: '棒術の稽古。Gasshuku 2024で撮影したオリジナル写真。AIで編集。',
+      },
+    },
+    {
+      id: '/home/school/meditation.jpg',
+      src: '/home/school/meditation.jpg',
+      location: IMAGE_LOCATIONS.HOME_SCHOOL,
+      alt: {
+        [LOCALES.PT_BR]: 'Treinamento meditativo. Foto original.',
+        [LOCALES.EN_US]: 'Meditative training. Original photo.',
+        [LOCALES.JA_JP]: '瞑想を取り入れた稽古。オリジナル写真。',
+      },
+    },
+    {
+      id: '/arts/kenjutsu/meditation.jpg',
+      src: '/arts/kenjutsu/meditation.jpg',
+      location: IMAGE_LOCATIONS.ARTS_KENJUTSU_COVER,
+      alt: {
+        [LOCALES.PT_BR]: 'Kenjutsu, aluno em meditação. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/kenjutsu/concentration.jpg',
+      src: '/arts/kenjutsu/concentration.jpg',
+      location: IMAGE_LOCATIONS.ARTS_KENJUTSU,
+      alt: {
+        [LOCALES.PT_BR]: 'Kenjutsu, aluno concentrado. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/kenjutsu/combat.jpg',
+      src: '/arts/kenjutsu/combat.jpg',
+      location: IMAGE_LOCATIONS.ARTS_KENJUTSU,
+      alt: {
+        [LOCALES.PT_BR]: 'Kenjutsu, senseis em demonstração de combate. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/kenjutsu/group-training.jpg',
+      src: '/arts/kenjutsu/group-training.jpg',
+      location: IMAGE_LOCATIONS.ARTS_KENJUTSU,
+      alt: {
+        [LOCALES.PT_BR]: 'Kenjutsu, treinamento em grupo no Gasshuku 2025. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/kenjutsu/formation.jpg',
+      src: '/arts/kenjutsu/formation.jpg',
+      alt: {
+        [LOCALES.PT_BR]: 'Kenjutsu, grupo em formação. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/bojutsu/combat.jpg',
+      src: '/arts/bojutsu/combat.jpg',
+      location: IMAGE_LOCATIONS.ARTS_BOJUTSU_COVER,
+      alt: {
+        [LOCALES.PT_BR]: 'Bojutsu, senseis em demonstração de combate. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/bojutsu/class.jpg',
+      src: '/arts/bojutsu/class.jpg',
+      location: IMAGE_LOCATIONS.ARTS_BOJUTSU,
+      alt: {
+        [LOCALES.PT_BR]: 'Bojutsu, grupo na praia durante aula. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/bojutsu/demonstation.jpg',
+      src: '/arts/bojutsu/demonstation.jpg',
+      location: IMAGE_LOCATIONS.ARTS_BOJUTSU,
+      alt: {
+        [LOCALES.PT_BR]: 'Bojutsu, grupo em demonstraçãol no Medieval Experience 2026. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/bojutsu/training.jpg',
+      src: '/arts/bojutsu/training.jpg',
+      location: IMAGE_LOCATIONS.ARTS_BOJUTSU,
+      alt: {
+        [LOCALES.PT_BR]: 'Bojutsu, grupo em treinamento. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/doryu/hakama.jpg',
+      src: '/arts/doryu/hakama.jpg',
+      location: IMAGE_LOCATIONS.ARTS_DORYU_COVER,
+      alt: {
+        [LOCALES.PT_BR]: 'Doryu, visão superior de um hakama. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/doryu/meditation.jpg',
+      src: '/arts/doryu/meditation.jpg',
+      location: IMAGE_LOCATIONS.ARTS_DORYU,
+      alt: {
+        [LOCALES.PT_BR]: 'Doryu, sensei em meditação. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+    {
+      id: '/arts/doryu/meditation-beach.jpg',
+      src: '/arts/doryu/meditation-beach.jpg',
+      location: IMAGE_LOCATIONS.ARTS_DORYU,
+      alt: {
+        [LOCALES.PT_BR]: 'Doryu, sensei em meditação na praia. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
+      },
+    },
+  ])
+
   return {
     showTips,
     toggleShowTips,
     SENSEIS,
     DOJOS,
     CLASSES,
+    IMAGES,
   }
 })

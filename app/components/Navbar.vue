@@ -4,22 +4,22 @@ const links: ILink[] = [
     to: '/',
     name: 'home',
   },
-  {
-    to: 'about',
-    name: 'about',
-  },
+  // {
+  //   to: 'about',
+  //   name: 'about',
+  // },
   {
     to: 'arts',
     name: 'arts',
   },
-  {
-    to: 'classes',
-    name: 'classes',
-  },
-  {
-    to: 'gallery',
-    name: 'gallery',
-  },
+  // {
+  //   to: 'classes',
+  //   name: 'classes',
+  // },
+  // {
+  //   to: 'gallery',
+  //   name: 'gallery',
+  // },
   {
     to: 'contact',
     name: 'contact',
