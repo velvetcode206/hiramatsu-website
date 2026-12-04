@@ -1,183 +1,173 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const dataStore = useDataStore()
-const { showTips } = storeToRefs(dataStore)
+const { IMAGES } = storeToRefs(dataStore)
 
 useSeoMeta({ title: t('pages.arts.title') })
 
-const kenjutsuShowcase: IImageData[] = [
-  {
-    src: '/arts/kenjutsu/1.jpg',
-    alt: 'kenjutsu-1',
-  },
-  {
-    src: '/arts/kenjutsu/2.jpg',
-    alt: 'kenjutsu-2',
-  },
-  {
-    src: '/arts/kenjutsu/3.jpg',
-    alt: 'kenjutsu-3',
-  },
-]
+const kenjutsuImages = IMAGES.value.filter(image => image.location === IMAGE_LOCATIONS.ARTS_KENJUTSU)
 
-const bojutsuShowcase: IImageData[] = [
-  {
-    src: '/arts/bojutsu/1.jpg',
-    alt: 'bojutsu-1',
-  },
-  {
-    src: '/arts/bojutsu/2.jpg',
-    alt: 'bojutsu-2',
-  },
-  {
-    src: '/arts/bojutsu/3.jpg',
-    alt: 'bojutsu-3',
-  },
-]
+const bojutsuImages = IMAGES.value.filter(image => image.location === IMAGE_LOCATIONS.ARTS_BOJUTSU)
 
-const doryuShowcase: IImageData[] = [
-  {
-    src: '/arts/doryu/1.jpg',
-    alt: 'doryu-1',
-  },
-  {
-    src: '/arts/doryu/2.jpg',
-    alt: 'doryu-2',
-  },
-  {
-    src: '/arts/doryu/3.jpg',
-    alt: 'doryu-3',
-  },
-]
+const doryuImages = IMAGES.value.filter(image => image.location === IMAGE_LOCATIONS.ARTS_DORYU)
+
+const kenjutsuCoverImage = IMAGES.value.find(image => image.location === IMAGE_LOCATIONS.ARTS_KENJUTSU_COVER)
+
+const bojutsuCoverImage = IMAGES.value.find(image => image.location === IMAGE_LOCATIONS.ARTS_BOJUTSU_COVER)
+
+const doryuCoverImage = IMAGES.value.find(image => image.location === IMAGE_LOCATIONS.ARTS_DORYU_COVER)
 </script>
 
 <template>
   <div class="page">
-    <div class="container-content bg-white">
-      <div class="wrapper-content wrapper-desktop">
-        <h1>{{ $t('pages.arts.title') }}</h1>
-        <span v-if="showTips" class="element-description">
-          Uma breve descrição de como a escola possui diferentes estilos para atender a diferentes necessidades e como esses estilos interagem entre si...
-        </span>
-        <p>
-          Proin posuere molestie imperdiet. Vivamus in enim placerat, fermentum mi quis, laoreet purus. Mauris interdum libero sit amet lacinia euismod. Maecenas sit amet turpis vel mi auctor luctus.
+    <ContentContainer :highlighted="true">
+      <ContentWrapper :desktop-wrapper="true">
+        <h1 class="content-title">
+          {{ $t('pages.arts.expanded-title') }}
+        </h1>
+        <p class="content-body">
+          {{ $t('pages.arts.description') }}
         </p>
-        <p>
-          Mauris vitae sollicitudin sapien. Nunc leo dui, ullamcorper non tellus ac, finibus lobortis nibh. Nunc ac nunc est. Suspendisse ullamcorper tincidunt egestas.
+      </ContentWrapper>
+    </ContentContainer>
+    <ContentContainer>
+      <ContentWrapper :desktop-wrapper="true">
+        <h1 class="content-title">
+          {{ $t('arts.kenjutsu.name') }}
+        </h1>
+        <h2 class="content-subtitle">
+          {{ $t('pages.arts.kenjutsu.title') }}
+        </h2>
+      </ContentWrapper>
+      <NuxtImg
+        v-if="kenjutsuCoverImage"
+        :src="kenjutsuCoverImage.src"
+        :alt="kenjutsuCoverImage.alt?.[locale]"
+        :title="kenjutsuCoverImage.alt?.[locale]"
+        sizes="sm:100vw lg:1280px"
+        class="w-full min-h-[512px] object-cover object-center"
+      />
+      <ContentWrapper :desktop-wrapper="true">
+        <p class="content-body">
+          {{ $t('pages.arts.kenjutsu.description') }}
         </p>
-      </div>
-    </div>
-    <div class="container-content">
-      <div class="wrapper-content wrapper-desktop">
-        <h1>{{ $t('arts.kenjutsu.name') }}</h1>
-        <span v-if="showTips" class="element-description">
-          Uma imagem chamativa mostrando o estilo...
-        </span>
+      </ContentWrapper>
+      <div class="grid grid-cols-1 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]" :style="{ '--cols': kenjutsuImages.length }">
         <NuxtImg
-          :src="kenjutsuShowcase[0]?.src"
-          :alt="kenjutsuShowcase[0]?.alt"
-          sizes="sm:100vw lg:1280px"
-          class="w-full object-cover rounded-sm shadow-sm"
-        />
-        <span v-if="showTips" class="element-description">
-          Detalhes sobre a arte, como história, origens, usos físicos e espirituais, graduações, certificações, etc...
-        </span>
-        <p>
-          Nam nec quam tincidunt, volutpat felis vitae, venenatis felis. Aliquam non eros eros. Integer dictum turpis eu massa suscipit pulvinar. Vivamus quis risus ac quam imperdiet lobortis.
-        </p>
-        <p>
-          Cras vel tellus nec ligula vulputate iaculis in eu neque. Sed consectetur tempus nunc. Cras aliquet leo quis lacus pretium laoreet. Sed neque justo, aliquam eu egestas fermentum, placerat et arcu.
-        </p>
-        <p>
-          Etiam vel dignissim odio, in ullamcorper turpis. Donec vehicula dolor a ipsum scelerisque sodales. Praesent maximus eget sapien dui.
-        </p>
-        <span v-if="showTips" class="element-description">
-          Uma ou mais fotos do estilo, mostrando-o suas diferentes aplicações...
-        </span>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-3">
-        <NuxtImg
-          v-for="item in kenjutsuShowcase"
-          :key="item.src"
+          v-for="item in kenjutsuImages"
+          :key="item.id"
           :src="item.src"
-          :alt="item.alt"
+          :alt="item.alt?.[locale]"
+          :title="item.alt?.[locale]"
           sizes="sm:100vw lg:1280px"
           class="w-full h-full object-cover"
         />
       </div>
-    </div>
-    <div class="container-content bg-white">
-      <div class="wrapper-content wrapper-desktop">
-        <h1>{{ $t('arts.bojutsu.name') }}</h1>
-        <span v-if="showTips" class="element-description">
-          Uma imagem chamativa mostrando o estilo...
-        </span>
+      <ContentWrapper :desktop-wrapper="true">
+        <h2 class="content-subtitle">
+          {{ $t('pages.arts.benefits-subtitle') }}
+        </h2>
+        <p class="content-body">
+          {{ $t('pages.arts.kenjutsu.benefits') }}
+        </p>
+      </ContentWrapper>
+    </ContentContainer>
+    <ContentContainer :highlighted="true">
+      <ContentWrapper :desktop-wrapper="true">
+        <h1 class="content-title">
+          {{ $t('arts.bojutsu.name') }}
+        </h1>
+        <h2 class="content-subtitle">
+          {{ $t('pages.arts.bojutsu.title') }}
+        </h2>
+      </ContentWrapper>
+      <NuxtImg
+        v-if="bojutsuCoverImage"
+        :src="bojutsuCoverImage.src"
+        :alt="bojutsuCoverImage.alt?.[locale]"
+        :title="bojutsuCoverImage.alt?.[locale]"
+        sizes="sm:100vw lg:1280px"
+        class="w-full min-h-[512px] object-cover object-center"
+      />
+      <ContentWrapper :desktop-wrapper="true">
+        <p class="content-body">
+          {{ $t('pages.arts.bojutsu.description') }}
+        </p>
+      </ContentWrapper>
+      <div class="grid grid-cols-1 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]" :style="{ '--cols': bojutsuImages.length }">
         <NuxtImg
-          :src="bojutsuShowcase[0]?.src"
-          :alt="bojutsuShowcase[0]?.alt"
-          sizes="sm:100vw lg:1280px"
-          class="w-full object-cover rounded-sm shadow-sm"
-        />
-        <span v-if="showTips" class="element-description">
-          Detalhes sobre a arte, como história, origens, usos físicos e espirituais, graduações, certificações, etc...
-        </span>
-        <p>
-          Aliquam non lectus vehicula, lacinia ante vitae, scelerisque odio. Nullam ultricies fermentum nisi, at posuere lacus sollicitudin at. Mauris congue ornare enim suscipit mattis.
-        </p>
-        <p>
-          Nulla nunc dolor, malesuada et justo auctor, tincidunt volutpat lectus. Donec pharetra, tellus id ultricies suscipit, est turpis semper elit, quis sagittis augue lorem eget arcu.
-        </p>
-        <p>
-          Interdum et malesuada fames ac ante ipsum primis in faucibus. Sed sodales aliquam luctus. Aenean sodales et leo non feugiat. Sed convallis ac leo cursus mi.
-        </p>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-3">
-        <NuxtImg
-          v-for="item in bojutsuShowcase"
-          :key="item.src"
+          v-for="item in bojutsuImages"
+          :key="item.id"
           :src="item.src"
-          :alt="item.alt"
+          :alt="item.alt?.[locale]"
+          :title="item.alt?.[locale]"
           sizes="sm:100vw lg:1280px"
           class="w-full h-full object-cover"
         />
       </div>
-    </div>
-    <div class="container-content">
-      <div class="wrapper-content wrapper-desktop">
-        <h1>{{ $t('arts.doryu.name') }}</h1>
-        <span v-if="showTips" class="element-description">
-          Uma imagem chamativa mostrando o estilo...
-        </span>
+      <ContentWrapper :desktop-wrapper="true">
+        <h2 class="content-subtitle">
+          {{ $t('pages.arts.benefits-subtitle') }}
+        </h2>
+        <p class="content-body">
+          {{ $t('pages.arts.bojutsu.benefits') }}
+        </p>
+      </ContentWrapper>
+    </ContentContainer>
+    <ContentContainer class="container-content">
+      <ContentWrapper :desktop-wrapper="true">
+        <h1 class="content-title">
+          {{ $t('arts.doryu.name') }}
+        </h1>
+        <h2 class="content-subtitle">
+          {{ $t('pages.arts.doryu.title') }}
+        </h2>
+      </ContentWrapper>
+      <NuxtImg
+        v-if="doryuCoverImage"
+        :src="doryuCoverImage.src"
+        :alt="doryuCoverImage.alt?.[locale]"
+        :title="doryuCoverImage.alt?.[locale]"
+        sizes="sm:100vw lg:1280px"
+        class="w-full min-h-[512px] object-cover object-center"
+      />
+      <ContentWrapper :desktop-wrapper="true">
+        <p class="content-body">
+          {{ $t('pages.arts.doryu.description') }}
+        </p>
+        <h2 class="content-subtitle">
+          {{ $t('pages.arts.doryu.yin-meditation.title') }}
+        </h2>
+        <p class="content-body">
+          {{ $t('pages.arts.doryu.yin-meditation.description') }}
+        </p>
+        <h2 class="content-subtitle">
+          {{ $t('pages.arts.doryu.yang-meditation.title') }}
+        </h2>
+        <p class="content-body">
+          {{ $t('pages.arts.doryu.yang-meditation.description') }}
+        </p>
+      </ContentWrapper>
+      <div class="grid grid-cols-1 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]" :style="{ '--cols': doryuImages.length }">
         <NuxtImg
-          :src="doryuShowcase[0]?.src"
-          :alt="doryuShowcase[0]?.alt"
-          sizes="sm:100vw lg:1280px"
-          class="w-full object-cover rounded-sm shadow-sm"
-        />
-        <span v-if="showTips" class="element-description">
-          Detalhes sobre a arte, como história, origens, usos físicos e espirituais, graduações, certificações, etc...
-        </span>
-        <p>
-          Mauris non dolor mauris. Sed quis ante orci. Proin laoreet tortor at fermentum ultricies. Aliquam quis aliquet risus. Quisque facilisis, elit at tempus facilisis, odio lacus consequat lectus, in venenatis neque ipsum egestas nisl.
-        </p>
-        <p>
-          Quisque nec odio sed elit rhoncus placerat. Duis id nisl velit. Vestibulum congue mauris eu blandit auctor. Maecenas sed molestie lorem.
-        </p>
-        <p>
-          Morbi leo libero, vehicula vel sollicitudin vitae, facilisis eget magna. Maecenas nec risus felis. Sed ligula diam, faucibus nec nisi eget cras.
-        </p>
-      </div>
-      <div class="grid grid-cols-1 lg:grid-cols-3">
-        <NuxtImg
-          v-for="item in doryuShowcase"
-          :key="item.src"
+          v-for="item in doryuImages"
+          :key="item.id"
           :src="item.src"
-          :alt="item.alt"
+          :alt="item.alt?.[locale]"
+          :title="item.alt?.[locale]"
           sizes="sm:100vw lg:1280px"
           class="w-full h-full object-cover"
         />
       </div>
-    </div>
+      <ContentWrapper :desktop-wrapper="true">
+        <h2 class="content-subtitle">
+          {{ $t('pages.arts.benefits-subtitle') }}
+        </h2>
+        <p class="content-body">
+          {{ $t('pages.arts.doryu.benefits') }}
+        </p>
+      </ContentWrapper>
+    </ContentContainer>
   </div>
 </template>
 

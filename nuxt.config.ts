@@ -1,6 +1,25 @@
+import type { NuxtPage } from 'nuxt/schema'
 import { createResolver } from 'nuxt/kit'
 
 const { resolve } = createResolver(import.meta.url)
+
+const DISABLED_PAGES = ['about', 'classes', 'gallery']
+
+function removeDisabled(pages: NuxtPage[]) {
+  for (let i = pages.length - 1; i >= 0; i--) {
+    const page = pages[i]
+    if (!page) {
+      return
+    }
+    const name = page.name ?? ''
+    if (DISABLED_PAGES.some(rule => name === rule || name.startsWith(`${rule}-`))) {
+      pages.splice(i, 1)
+    }
+    else if (page.children?.length) {
+      removeDisabled(page.children)
+    }
+  }
+}
 
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
@@ -9,6 +28,16 @@ export default defineNuxtConfig({
     preset: 'cloudflare-module',
     cloudflare: { nodeCompat: true },
   },
+  runtimeConfig: {
+    public: {
+      disabledPages: [
+        '/about',
+        '/classes',
+        '/gallery',
+      ],
+    },
+  },
+  hooks: { 'pages:extend': removeDisabled },
   app: {
     head: {
       htmlAttrs: {

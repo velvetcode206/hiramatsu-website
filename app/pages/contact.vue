@@ -2,7 +2,6 @@
 const { t, locale } = useI18n()
 const dataStore = useDataStore()
 const {
-  showTips,
   SENSEIS,
   DOJOS,
 } = storeToRefs(dataStore)
@@ -19,15 +18,9 @@ const shihan = Object.values(SENSEIS.value).find(
     <div class="container-content bg-white">
       <div class="wrapper-content wrapper-desktop">
         <h1>{{ $t('pages.contact.title') }}</h1>
-        <span v-if="showTips" class="element-description">
-          Texto dizendo sobre os diferentes dojos e os senseis responsáveis...
-        </span>
         <p>
-          Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Nunc id molestie odio. Vestibulum consequat interdum orci, eu viverra dolor. Donec dapibus malesuada accumsan. Curabitur quis lobortis tellus. Fusce eu sem turpis duis.
+          {{ $t('pages.contact.description') }}
         </p>
-        <span v-if="showTips" class="element-description">
-          Informações do sensei principal para contato...
-        </span>
         <div v-if="shihan" class="flex flex-col gap-1 lg:gap-2">
           <span class="sensei-name">
             {{ $t('general.sensei', { name: shihan.name }) }}

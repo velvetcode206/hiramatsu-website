@@ -27,6 +27,9 @@ general:
   sensei: Sensei {name}
   dojo: '{type} {name}'
 pages:
+  error:
+    message: Ops, parece que ocorreu um erro.
+    back: Voltar para o início
   home:
     title: Início
     hero-title: Tradição, disciplina e prática.
@@ -72,6 +75,52 @@ pages:
     senseis: Senseis
   arts:
     title: Artes
+    expanded-title: As Artes da Associação Hiramatsu
+    description: |-
+      A Associação Hiramatsu reúne diferentes práticas de Budô e desenvolvimento corporal, inspiradas em tradições japonesas e na busca pelo equilíbrio entre corpo, mente e espírito.
+
+      Cada modalidade possui suas próprias características, técnicas e filosofia, mas todas compartilham um mesmo princípio: utilizar a prática como um caminho de autoconhecimento, disciplina e evolução pessoal.
+
+      Conheça nossas três escolas: Kenjutsu, a arte da espada Samurai; Bojutsu, a arte do bastão longo; e Doryu, uma prática de meditação em movimento e consciência corporal.
+    benefits-subtitle: Benefícios da prática
+    kenjutsu:
+      title: A arte da espada Samurai
+      description: |-
+        O Kenjutsu Hiramatsuryu é uma arte marcial japonesa que vai além das técnicas de combate com a espada. Fundamentado na filosofia do Budô e no código de conduta Samurai, o Bushido, propõe um caminho de desenvolvimento que integra corpo, mente e espírito.
+
+        Por meio do treinamento de Katas (sequências técnicas) e do estudo dos movimentos da espada, o praticante desenvolve concentração, precisão, disciplina e consciência corporal. A prática também contempla o Iaijutsu, técnica que envolve o desembainhar, cortar e embainhar a espada com precisão e fluidez, transformando cada movimento em uma forma de meditação ativa.
+      benefits: |-
+        O treinamento contribui para o desenvolvimento da concentração, atenção, percepção, coordenação motora, reflexos, velocidade e precisão. Também estimula a disciplina, a paciência e o equilíbrio físico, mental e espiritual.
+    bojutsu:
+      title: A arte do bastão longo
+      description: |-
+        O Bojutsu é uma arte marcial japonesa que utiliza o bastão longo como instrumento de prática e desenvolvimento. Mais do que aprender técnicas de ataque e defesa, o praticante trabalha a coordenação, o equilíbrio, a precisão e a fluidez dos movimentos, integrando a dimensão física à consciência corporal.
+
+        A prática desenvolvida na linhagem de Yamato Hiramatsu incorpora elementos marciais, artísticos e meditativos, valorizando a expressão natural dos movimentos.
+      benefits: |-
+        O treinamento com o bastão estimula a coordenação motora, a percepção espacial, a concentração e o controle dos movimentos. A integração entre técnica, ritmo e consciência corporal proporciona uma prática que desenvolve tanto as capacidades físicas quanto a atenção e a disciplina.
+    doryu:
+      title: Meditação em movimento
+      description: |-
+        Doryu significa Escola do Caminho. Desenvolvido pelo mestre Yamato Hiramatsu, é uma prática de meditação em movimento que integra consciência corporal, respiração e expressão natural do corpo.
+
+        Inspirado em pesquisas corporais e espirituais desenvolvidas no Japão, o Doryu reúne influências de antigas tradições orientais e manifestações artísticas contemporâneas. Sua proposta é proporcionar uma experiência de autoconhecimento, trabalhando o equilíbrio físico, mental e emocional por meio do movimento.
+
+        O Doryu contempla duas abordagens de meditação que se complementam:
+      yin-meditation:
+        title: Meditação IN (Yin)
+        description: |-
+          A meditação IN representa o princípio da introspecção, do recolhimento e da tranquilidade. É uma prática voltada à conexão interior, que busca desacelerar o corpo e a mente por meio de movimentos suaves, exercícios respiratórios, alongamentos e percepção corporal.
+
+          Durante a prática, o foco está em reconhecer as sensações do corpo, aliviar tensões e desenvolver a serenidade. É um momento de pausa e escuta interior, que favorece o relaxamento, a concentração e o equilíbrio emocional.
+      yang-meditation:
+        title: Meditação YO (Yang)
+        description: |-
+          A meditação YO representa o princípio da expansão, da ação e da expressão. Diferentemente da abordagem IN, utiliza movimentos mais intensos, amplos e dinâmicos, estimulando a energia corporal e a expressão espontânea.
+
+          Por meio de movimentos livres e da meditação ativa, o praticante é convidado a explorar suas possibilidades corporais, liberar tensões acumuladas e desenvolver uma relação mais natural com o próprio corpo. É uma prática que estimula a vitalidade, a espontaneidade e a consciência do movimento.
+      benefits: |-
+        O Doryu estimula a flexibilidade, coordenação, concentração e consciência corporal. Também trabalha o relaxamento, a espontaneidade, a respiração e o equilíbrio emocional, proporcionando um caminho de integração entre corpo e mente.
   classes:
     title: Turmas
     enrollment: 'Matrícula:'
@@ -83,19 +132,7 @@ pages:
     title: Galeria
   contact:
     title: Contato
+    description: Nossa associação está presente em diversos dojos, cada um conduzido por seus respectivos senseis. Confira a lista abaixo e encontre o dojo mais próximo de você para iniciar ou continuar sua jornada nas artes marciais!
 components:
   footer:
     rights: © 2008-2026 Associação Hiramatsu. Todos os direitos reservados.
-images:
-  home:
-    hero:
-      alt: Estudante treinando ao nascer do sol. Foto original do Gasshuku 2025. Editada com IA.
-    quote:
-      alt: Pintura floral com uma frase filosófica.
-    school:
-      paulo-sensei:
-        alt: Demonstração de Tameshigiri. Foto original do evento Mostra Japão 2026.
-      douglas-and-joao:
-        alt: Pratica de Bojutsu. Foto original do Gasshuku 2024. Editada com IA.
-      ruben-sensei:
-        alt: Treinamento meditativo. Foto original.
