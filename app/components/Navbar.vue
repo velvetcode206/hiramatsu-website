@@ -1,4 +1,7 @@
 <script setup lang="ts">
+const { t } = useI18n()
+const localePath = useLocalePath()
+
 const links: ILink[] = [
   {
     to: '/',
@@ -41,18 +44,23 @@ onClickOutside(target, () => toggleShowMobileMenu(false))
   <div ref="target" class="z-10 sticky top-0 flex flex-col bg-white">
     <!-- HEADER -->
     <div class="wrapper-desktop flex gap-4 p-4 lg:justify-start lg:gap-6 lg:py-6">
-      <NuxtImg
-        src="/logo.jpg"
-        :alt="$t('title')"
-        width="256"
-        height="256"
-        class="w-12 h-12 lg:w-[72px] lg:h-[72px]"
-      />
-      <div class="flex flex-col justify-center text-2xl leading-none lg:text-4xl lg:leading-none">
-        <span v-for="word in $t('title').split(' ')" :key="word" class="last:uppercase last:text-accent last:font-bold">
-          {{ word }}
-        </span>
-      </div>
+      <NuxtLink
+        :to="localePath('index')"
+        class="flex gap-4 lg:gap-6"
+      >
+        <NuxtImg
+          src="/logo.jpg"
+          :alt="t('title')"
+          width="256"
+          height="256"
+          class="w-12 h-12 lg:w-[72px] lg:h-[72px]"
+        />
+        <div class="flex flex-col justify-center text-2xl leading-none lg:text-4xl lg:leading-none">
+          <span v-for="word in t('title').split(' ')" :key="word" class="last:uppercase last:text-accent last:font-bold">
+            {{ word }}
+          </span>
+        </div>
+      </NuxtLink>
       <!-- DESKTOP MENU -->
       <ul class="hidden gap-2 ms-auto lg:flex">
         <li v-for="link in links" :key="link.to" class="desktop-menu-item">
@@ -61,7 +69,7 @@ onClickOutside(target, () => toggleShowMobileMenu(false))
             class="p-4 text-xl leading-none transition-colors rounded-sm border-b-4 border-white hover:text-accent"
             exact-active-class="!border-accent text-accent pointer-events-none"
           >
-            {{ $t(`pages.${link.name}.title`) }}
+            {{ t(`pages.${link.name}.title`) }}
           </NuxtLink>
         </li>
         <li class="desktop-menu-item">
@@ -87,7 +95,7 @@ onClickOutside(target, () => toggleShowMobileMenu(false))
             exact-active-class="font-bold text-accent !border-accent pointer-events-none"
             @click="toggleShowMobileMenu()"
           >
-            {{ $t(`pages.${link.name}.title`) }}
+            {{ t(`pages.${link.name}.title`) }}
           </NuxtLink>
         </li>
         <li class="mobile-menu-item">
