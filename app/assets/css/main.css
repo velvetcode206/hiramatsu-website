@@ -18,11 +18,15 @@ html {
   @apply flex flex-col;
 }
 
-.content-title {
-  @apply text-3xl lg:text-5xl font-bold;
+h1.content-title {
+  @apply text-3xl lg:text-5xl font-semibold;
 }
 
-.content-body {
+h2.content-subtitle {
+  @apply text-2xl lg:text-4xl font-bold;
+}
+
+p.content-body {
   @apply text-xl lg:text-2xl whitespace-pre-line;
 }
 
@@ -48,4 +52,8 @@ html {
 
 .container-content p {
   @apply text-xl lg:text-2xl;
+}
+
+.action-button {
+  @apply text-xl lg:text-2xl whitespace-pre-line self-start p-4 border border-accent bg-accent text-secondary rounded-sm transition-colors hover:bg-secondary hover:text-accent;
 }

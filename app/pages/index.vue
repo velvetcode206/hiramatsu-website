@@ -1,49 +1,33 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const { t, locale } = useI18n()
+const dataStore = useDataStore()
+const { IMAGES } = storeToRefs(dataStore)
 
 useSeoMeta({ title: t('pages.home.title') })
 
-const schoolImageData: IImageData[] = [
-  {
-    src: '/home/school/paulo-sensei.jpg',
-    alt: t('images.home.school.paulo-sensei.alt'),
-  },
-  {
-    src: '/home/school/douglas-and-joao.jpg',
-    alt: t('images.home.school.douglas-and-joao.alt'),
-  },
-  {
-    src: '/home/school/ruben-sensei.jpg',
-    alt: t('images.home.school.ruben-sensei.alt'),
-  },
-]
+const heroImage = IMAGES.value.find(image => image.location === IMAGE_LOCATIONS.HOME_HERO)
 
-const heroImageData = computed<IImageData>(() => ({
-  src: '/home/hero.jpg',
-  alt: t('images.home.hero.alt'),
-}))
+const paintingImage = IMAGES.value.find(image => image.location === IMAGE_LOCATIONS.HOME_PAINTING)
 
-const quoteImageData = computed<IImageData>(() => ({
-  src: '/home/painting.jpg',
-  alt: t('images.home.quote.alt'),
-}))
+const schoolImages = IMAGES.value.filter(image => image.location === IMAGE_LOCATIONS.HOME_SCHOOL)
 </script>
 
 <template>
   <div class="page">
     <ContentContainer :highlighted="true">
       <ContentWrapper :desktop-wrapper="true">
-        <p class="content-title">
+        <h1 class="content-title">
           {{ $t('pages.home.hero-title') }}
-        </p>
+        </h1>
         <p class="content-body">
           {{ $t('pages.home.hero-body') }}
         </p>
       </ContentWrapper>
       <NuxtImg
-        :src="heroImageData.src"
-        :alt="heroImageData.alt"
-        :title="heroImageData.alt"
+        v-if="heroImage"
+        :src="heroImage.src"
+        :alt="heroImage.alt?.[locale]"
+        :title="heroImage.alt?.[locale]"
         width="1920"
         height="800"
         sizes="sm:100vw lg:1280px"
@@ -64,9 +48,10 @@ const quoteImageData = computed<IImageData>(() => ({
         {{ $t('pages.home.quote') }}
       </span>
       <NuxtImg
-        :src="quoteImageData.src"
-        :alt="quoteImageData.alt"
-        :title="quoteImageData.alt"
+        v-if="paintingImage"
+        :src="paintingImage.src"
+        :alt="paintingImage.alt?.[locale]"
+        :title="paintingImage.alt?.[locale]"
         width="1080"
         height="675"
         sizes="sm:100vw lg:1280px"
@@ -84,11 +69,11 @@ const quoteImageData = computed<IImageData>(() => ({
       </ContentWrapper>
       <div class="grid lg:grid-cols-3">
         <NuxtImg
-          v-for="item in schoolImageData"
-          :key="item.src"
-          :src="item.src"
-          :alt="item.alt"
-          :title="item.alt"
+          v-for="image in schoolImages"
+          :key="image.src"
+          :src="image.src"
+          :alt="image.alt?.[locale]"
+          :title="image.alt?.[locale]"
           width="512"
           height="512"
           sizes="sm:100vw lg:1280px"
@@ -114,7 +99,7 @@ const quoteImageData = computed<IImageData>(() => ({
         </p>
         <NuxtLink
           :to="$localePath('contact')"
-          class="content-body self-start p-4 border border-accent bg-accent text-secondary rounded-sm transition-colors hover:bg-secondary hover:text-accent"
+          class="action-button"
         >
           {{ $t('pages.home.cta-button') }}
         </NuxtLink>

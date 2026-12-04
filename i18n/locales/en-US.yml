@@ -27,6 +27,9 @@ general:
   sensei: Sensei {name}
   dojo: '{type} {name}'
 pages:
+  error:
+    message: Oops, seems like there was an error.
+    back: Go back home
   home:
     title: Home
     hero-title: Tradition, discipline and practice.
@@ -72,6 +75,52 @@ pages:
     senseis: Senseis
   arts:
     title: Arts
+    expanded-title: The Arts of the Hiramatsu Association
+    description: |-
+      The Hiramatsu Association brings together different practices of Budo and physical development, inspired by Japanese traditions and the pursuit of balance between body, mind, and spirit.
+
+      Each discipline has its own characteristics, techniques, and philosophy, but all share the same principle: using practice as a path toward self-discovery, discipline, and personal growth.
+
+      Discover our three disciplines: Kenjutsu, the art of the Samurai sword; Bojutsu, the art of the long staff; and Doryu, a practice of moving meditation and body awareness.
+    benefits-subtitle: Benefits of Practice
+    kenjutsu:
+      title: The Art of the Samurai Sword
+      description: |-
+        Hiramatsuryu Kenjutsu is a Japanese martial art that goes beyond sword combat techniques. Rooted in the philosophy of Budo and the Samurai code of conduct, Bushido, it offers a path of development that integrates body, mind, and spirit.
+
+        Through the practice of Kata (technical sequences) and the study of sword movements, practitioners develop concentration, precision, discipline, and body awareness. The practice also includes Iaijutsu, a technique involving drawing, cutting, and sheathing the sword with precision and fluidity, transforming each movement into a form of active meditation.
+      benefits: |-
+        Training contributes to the development of concentration, focus, perception, motor coordination, reflexes, speed, and precision. It also encourages discipline, patience, and physical, mental, and spiritual balance.
+    bojutsu:
+      title: The Art of the Long Staff
+      description: |-
+        Bojutsu is a Japanese martial art that uses the long staff as an instrument for practice and personal development. Beyond learning attack and defense techniques, practitioners work on coordination, balance, precision, and fluidity of movement, integrating physical abilities with body awareness.
+
+        The practice developed within the lineage of Yamato Hiramatsu incorporates martial, artistic, and meditative elements, emphasizing the natural expression of movement.
+      benefits: |-
+        Staff training stimulates motor coordination, spatial awareness, concentration, and control of movement. The integration of technique, rhythm, and body awareness provides a practice that develops both physical abilities and mental focus and discipline.
+    doryu:
+      title: Moving Meditation
+      description: |-
+        Doryu means School of the Way. Developed by Master Yamato Hiramatsu, it is a moving meditation practice that integrates body awareness, breathing, and natural physical expression.
+
+        Inspired by physical and spiritual explorations developed in Japan, Doryu brings together influences from ancient Eastern traditions and contemporary artistic expressions. Its purpose is to provide an experience of self-discovery, fostering physical, mental, and emotional balance through movement.
+
+        Doryu encompasses two complementary approaches to meditation:
+      yin-meditation:
+        title: IN Meditation (Yin)
+        description: |-
+          IN meditation represents the principles of introspection, stillness, and tranquility. It is a practice focused on inner connection, seeking to slow down the body and mind through gentle movements, breathing exercises, stretching, and body awareness.
+
+          During the practice, the focus is on recognizing bodily sensations, releasing tension, and cultivating serenity. It is a moment of pause and inner listening that encourages relaxation, concentration, and emotional balance.
+      yang-meditation:
+        title: YO Meditation (Yang)
+        description: |-
+          YO meditation represents the principles of expansion, action, and expression. Unlike the IN approach, it uses more intense, expansive, and dynamic movements, stimulating bodily energy and spontaneous expression.
+
+          Through free movement and active meditation, practitioners are invited to explore their physical possibilities, release accumulated tension, and develop a more natural relationship with their own bodies. It is a practice that encourages vitality, spontaneity, and movement awareness.
+      benefits: |-
+        Doryu promotes flexibility, coordination, concentration, and body awareness. It also works on relaxation, spontaneity, breathing, and emotional balance, providing a path toward the integration of body and mind.
   classes:
     enrollment: 'Enrollment fee:'
     monthly: 'Monthly fee:'
@@ -79,23 +128,11 @@ pages:
     schedule: '{weekday} ({classType})'
     time: 'Time: {time}'
     experimental: Come and try a class!
-  contact:
-    title: Contact
   gallery:
     title: Gallery
+  contact:
+    title: Contact
+    description: Our association has dojos in several locations, each led by its respective sensei. Browse the list below to find the dojo closest to you and begin or continue your martial arts journey!
 components:
   footer:
     rights: © 2008-2026 Hiramatsu Association. All rights reserved.
-images:
-  home:
-    hero:
-      alt: Samurai training at sunrise. Original photo from Gasshuku 2025. Edited with AI.
-    quote:
-      alt: Floral painting with a philosophical phrase.
-    school:
-      paulo-sensei:
-        alt: Tameshigiri demonstration. Original photo from the Mostra Japão 2026 event.
-      douglas-and-joao:
-        alt: Bōjutsu practice. Original photo from Gasshuku 2024. Edited with AI.
-      ruben-sensei:
-        alt: Meditative training. Original photo.',
