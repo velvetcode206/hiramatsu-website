@@ -25,21 +25,29 @@ const shihan = Object.values(SENSEIS.value).find(
           <span class="sensei-name">
             {{ $t('general.sensei', { name: shihan.name }) }}
           </span>
-          <span v-for="phone in shihan.contacts.phones" :key="phone" class="contact">
+          <span v-for="phone in shihan.contacts?.phones" :key="phone" class="contact">
             {{ phone }}
           </span>
-          <span v-for="email in shihan.contacts.emails" :key="email" class="contact">
+          <span v-for="email in shihan.contacts?.emails" :key="email" class="contact">
             {{ email }}
           </span>
-          <span v-if="shihan.contacts.socials?.facebook" class="contact">
-            Facebook: {{ shihan.contacts.socials?.facebook }}
+          <!-- <span v-if="shihan.contacts?.socials?.facebook" class="contact">
+            <NuxtLink :to="`https://www.instagram.com/${shihan.contacts?.socials?.facebook}`" target="_blank" class="text-accent font-semibold">
+              {{ shihan.contacts?.socials?.facebook }}
+            </NuxtLink>
+          </span> -->
+          <span v-if="shihan.contacts?.socials?.instagram" class="contact">
+            <Icon name="custom:socials-instagram" class="text-2xl" />
+            <NuxtLink :to="`https://www.instagram.com/${shihan.contacts?.socials?.instagram}`" target="_blank" class="text-accent font-semibold">
+              {{ shihan.contacts?.socials?.instagram }}
+            </NuxtLink>
           </span>
-          <span v-if="shihan.contacts.socials?.instagram" class="contact">
-            Instagram: {{ shihan.contacts.socials?.instagram }}
-          </span>
-          <span v-if="shihan.contacts.socials?.tiktok" class="contact">
-            TikTok: {{ shihan.contacts.socials?.tiktok }}
-          </span>
+          <!-- <span v-if="shihan.contacts?.socials?.tiktok" class="contact">
+            <Icon name="custom:socials-tiktok" class="text-2xl" />
+            <NuxtLink :to="`https://www.instagram.com/${shihan.contacts?.socials?.tiktok}`" target="_blank" class="text-accent font-semibold">
+              {{ shihan.contacts?.socials?.tiktok }}
+            </NuxtLink>
+          </span> -->
         </div>
       </div>
     </div>
@@ -61,21 +69,30 @@ const shihan = Object.values(SENSEIS.value).find(
               <span class="sensei-name">
                 {{ $t('general.sensei', { name: sensei.name }) }}
               </span>
-              <span v-for="phone in sensei.contacts.phones" :key="phone" class="contact">
+              <span v-for="phone in sensei.contacts?.phones" :key="phone" class="contact">
                 {{ phone }}
               </span>
-              <span v-for="email in sensei.contacts.emails" :key="email" class="contact">
+              <span v-for="email in sensei.contacts?.emails" :key="email" class="contact">
                 {{ email }}
               </span>
-              <span v-if="sensei.contacts.socials?.facebook" class="contact">
-                Facebook: {{ sensei.contacts.socials?.facebook }}
+              <!-- <span v-if="sensei.contacts?.socials?.facebook" class="contact">
+                <Icon name="custom:socials-facebook" class="text-2xl" />
+                <NuxtLink :to="`https://www.instagram.com/${sensei.contacts?.socials?.facebook}`" target="_blank" class="text-accent font-semibold">
+                  {{ sensei.contacts?.socials?.facebook }}
+                </NuxtLink>
+              </span> -->
+              <span v-if="sensei.contacts?.socials?.instagram" class="contact">
+                <Icon name="custom:socials-instagram" class="text-2xl" />
+                <NuxtLink :to="`https://www.instagram.com/${sensei.contacts?.socials?.instagram}`" target="_blank" class="text-accent font-semibold">
+                  {{ sensei.contacts?.socials?.instagram }}
+                </NuxtLink>
               </span>
-              <span v-if="sensei.contacts.socials?.instagram" class="contact">
-                Instagram: {{ sensei.contacts.socials?.instagram }}
-              </span>
-              <span v-if="sensei.contacts.socials?.tiktok" class="contact">
-                TikTok: {{ sensei.contacts.socials?.tiktok }}
-              </span>
+              <!-- <span v-if="sensei.contacts?.socials?.tiktok" class="contact">
+                <Icon name="custom:socials-tiktok" class="text-2xl" />
+                <NuxtLink :to="`https://www.instagram.com/${sensei.contacts?.socials?.tiktok}`" target="_blank" class="text-accent font-semibold">
+                  {{ sensei.contacts?.socials?.tiktok }}
+                </NuxtLink>
+              </span> -->
             </div>
           </div>
           <iframe
@@ -104,6 +121,6 @@ const shihan = Object.values(SENSEIS.value).find(
 }
 
 .contact {
-  @apply text-lg lg:text-xl;
+  @apply flex items-center gap-1 lg:gap-2 text-lg lg:text-xl;
 }
 </style>

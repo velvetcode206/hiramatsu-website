@@ -67,7 +67,7 @@ const schoolImages = IMAGES.value.filter(image => image.location === IMAGE_LOCAT
           {{ $t('pages.home.principles-body') }}
         </p>
       </ContentWrapper>
-      <div class="grid lg:grid-cols-3">
+      <div class="grid lg:grid-cols-2">
         <NuxtImg
           v-for="image in schoolImages"
           :key="image.src"
