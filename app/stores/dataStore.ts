@@ -12,6 +12,7 @@ export const useDataStore = defineStore(STORES.DATA, () => {
       contacts: {
         phones: ['+55 (11) 99710-1979'],
         emails: ['hkenjutsu@gmail.com'],
+        socials: { instagram: 'escola_samurai' },
       },
       isSouke: true,
       isShihan: true,
@@ -44,7 +45,19 @@ export const useDataStore = defineStore(STORES.DATA, () => {
     'ubirajara': {
       id: 'ubirajara',
       name: 'Ubirajara',
-      contacts: { phones: ['+55 (91) 98561-4772'] },
+      contacts: {
+        phones: ['+55 (91) 98561-4772'],
+        socials: { instagram: 'hiramatsu.kenjutsu.pa' },
+      },
+      introduction: {
+        [LOCALES.PT_BR]: 'Cras nisl est, vestibulum ut sollicitudin vel, ullamcorper in ligula. Etiam eget odio vitae turpis pellentesque tincidunt fusce. ',
+        [LOCALES.EN_US]: 'Cras nisl est, vestibulum ut sollicitudin vel, ullamcorper in ligula. Etiam eget odio vitae turpis pellentesque tincidunt fusce. ',
+        [LOCALES.JA_JP]: 'Cras nisl est, vestibulum ut sollicitudin vel, ullamcorper in ligula. Etiam eget odio vitae turpis pellentesque tincidunt fusce. ',
+      },
+    },
+    'carlos': {
+      id: 'carlos',
+      name: 'Carlos',
       introduction: {
         [LOCALES.PT_BR]: 'Cras nisl est, vestibulum ut sollicitudin vel, ullamcorper in ligula. Etiam eget odio vitae turpis pellentesque tincidunt fusce. ',
         [LOCALES.EN_US]: 'Cras nisl est, vestibulum ut sollicitudin vel, ullamcorper in ligula. Etiam eget odio vitae turpis pellentesque tincidunt fusce. ',
@@ -90,23 +103,24 @@ export const useDataStore = defineStore(STORES.DATA, () => {
         SENSEIS.value.lucas!,
       ],
     },
-    // 'branch-belem': {
-    //   id: 'branch-belem',
-    //   name: 'Sede Social Paysandu',
-    //   main: false,
-    //   address: 'Av. Nª Sra. de Nazaré, 404 - Nazaré, Belém - PA, 66035-115',
-    //   mapSrc: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3258.464492779921!2d-48.48951792119059!3d-1.4532606840037046!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a48e8ff707bcfd%3A0xd591e0fe10197db1!2sSede%20do%20Paysandu!5e0!3m2!1sen!2sbr!4v1780261572304!5m2!1sen!2sbr',
-    //   mapSrcStreet: 'https://www.google.com/maps/embed?pb=!4v1780261613989!6m8!1m7!1sManMUC24MY7rdEY9BX0Gpg!2m2!1d-1.453044140885811!2d-48.4893616092976!3f146.12447701989163!4f8.176983776954529!5f0.7820865974627469',
-    //   details: {
-    //     [LOCALES.PT_BR]: '(Prédio da Sede Social Paysandu)',
-    //     [LOCALES.EN_US]: '(Sede Social Paysandu Building)',
-    //     [LOCALES.JA_JP]: '（パイサンドゥ会館）',
-    //   },
-    //   senseiIds: ['ubirajara'],
-    //   _senseis: [
-    //     SENSEIS.value.ubirajara!,
-    //   ],
-    // },
+    'branch-belem': {
+      id: 'branch-belem',
+      name: 'Academia Body & Soul',
+      main: false,
+      address: 'Av. Marquês de Herval, 1141 - Pedreira, Belém - PA, 66085-314',
+      mapSrc: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d498.5718698966867!2d-48.47055926636514!3d-1.4304444573500488!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x92a48c078e2f4195%3A0xf28c0222da19f7b0!2sAv.%20Marqu%C3%AAs%20de%20Herval%2C%201141%20-%20Pedreira%2C%20Bel%C3%A9m%20-%20PA%2C%2066085-314!5e0!3m2!1sen!2sbr!4v1796445581337!5m2!1sen!2sbr',
+      mapSrcStreet: 'https://www.google.com/maps/embed?pb=!4v1796445104421!6m8!1m7!1sCruPJLaf71splHdRlDiL2g!2m2!1d-1.430532642302115!2d-48.47013210548619!3f276.4195450653705!4f8.371464983072727!5f0.4000000000000002',
+      details: {
+        [LOCALES.PT_BR]: '(Prédio da Academia Body & Soul)',
+        [LOCALES.EN_US]: '(Body & Soul Academy Building)',
+        [LOCALES.JA_JP]: '(ボディ＆ソウルアカデミーの建物)',
+      },
+      senseiIds: ['ubirajara', 'carlos'],
+      _senseis: [
+        SENSEIS.value.ubirajara!,
+        SENSEIS.value.carlos!,
+      ],
+    },
   })
 
   const CLASSES = ref<IClass[]>([
@@ -115,8 +129,6 @@ export const useDataStore = defineStore(STORES.DATA, () => {
       dojo: DOJOS.value['main-liberdade']!,
       sensei: SENSEIS.value['ruben-espinoza']!,
       art: ARTS.KENJUTSU,
-      enrollmentFee: 200,
-      monthlyFee: 260,
       schedules: [
         {
           weekDay: WEEK_DAYS.TUESDAY,
@@ -150,8 +162,6 @@ export const useDataStore = defineStore(STORES.DATA, () => {
       dojo: DOJOS.value['main-liberdade']!,
       sensei: SENSEIS.value['paulo-komatsu']!,
       art: ARTS.BOJUTSU,
-      enrollmentFee: 200,
-      monthlyFee: 260,
       schedules: [
         {
           weekDay: WEEK_DAYS.TUESDAY,
@@ -179,76 +189,65 @@ export const useDataStore = defineStore(STORES.DATA, () => {
         },
       ],
       experimental: true,
-      details: {
-        [LOCALES.PT_BR]: 'Mensalidade de R$62,00 se já for praticante do Kenjutsu.',
-        [LOCALES.EN_US]: 'Monthly fee of R$62.00 for current Kenjutsu practitioners.',
-        [LOCALES.JA_JP]: '剣術の修練者は月会費62レアルとなります。',
-      },
     },
     {
       id: '3',
       dojo: DOJOS.value['branch-liberdade']!,
       sensei: SENSEIS.value.lucas!,
       art: ARTS.KENJUTSU,
-      enrollmentFee: 200,
-      monthlyFee: 260,
       schedules: [
         {
           weekDay: WEEK_DAYS.THURSDAY,
           inPerson: true,
           timeStart: {
-            hour: 7,
+            hour: 8,
             minute: 0,
           },
           timeEnd: {
-            hour: 8,
-            minute: 30,
+            hour: 10,
+            minute: 0,
           },
         },
       ],
       experimental: true,
     },
-    {
-      id: '4',
-      dojo: DOJOS.value['branch-liberdade']!,
-      sensei: SENSEIS.value['paulo-komatsu']!,
-      art: ARTS.BOJUTSU,
-      enrollmentFee: 200,
-      monthlyFee: 260,
-      schedules: [
-        {
-          weekDay: WEEK_DAYS.THURSDAY,
-          inPerson: true,
-          timeStart: {
-            hour: 7,
-            minute: 0,
-          },
-          timeEnd: {
-            hour: 8,
-            minute: 30,
-          },
-        },
-      ],
-      experimental: true,
-    },
+    // {
+    //   id: '4',
+    //   dojo: DOJOS.value['branch-liberdade']!,
+    //   sensei: SENSEIS.value['paulo-komatsu']!,
+    //   art: ARTS.BOJUTSU,
+    //   schedules: [
+    //     {
+    //       weekDay: WEEK_DAYS.THURSDAY,
+    //       inPerson: true,
+    //       timeStart: {
+    //         hour: 7,
+    //         minute: 0,
+    //       },
+    //       timeEnd: {
+    //         hour: 8,
+    //         minute: 30,
+    //       },
+    //     },
+    //   ],
+    //   experimental: true,
+    // },
     {
       id: '5',
       dojo: DOJOS.value['branch-belem']!,
       sensei: SENSEIS.value.ubirajara!,
       art: ARTS.KENJUTSU,
-      enrollmentFee: 200,
-      monthlyFee: 260,
       schedules: [
         {
           weekDay: WEEK_DAYS.SATURDAY,
           inPerson: true,
           timeStart: {
-            hour: 14,
-            minute: 0,
+            hour: 13,
+            minute: 30,
           },
           timeEnd: {
-            hour: 16,
-            minute: 0,
+            hour: 15,
+            minute: 30,
           },
         },
       ],
@@ -305,6 +304,16 @@ export const useDataStore = defineStore(STORES.DATA, () => {
         [LOCALES.PT_BR]: 'Treinamento meditativo. Foto original.',
         [LOCALES.EN_US]: 'Meditative training. Original photo.',
         [LOCALES.JA_JP]: '瞑想を取り入れた稽古。オリジナル写真。',
+      },
+    },
+    {
+      id: '/home/school/formation.jpg',
+      src: '/home/school/formation.jpg',
+      location: IMAGE_LOCATIONS.HOME_SCHOOL,
+      alt: {
+        [LOCALES.PT_BR]: 'Kenjutsu, grupo em formação. Foto original.',
+        [LOCALES.EN_US]: '',
+        [LOCALES.JA_JP]: '',
       },
     },
     {

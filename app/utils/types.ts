@@ -53,7 +53,7 @@ export interface IContacts {
 export interface ISensei {
   id: string
   name: string
-  contacts: IContacts
+  contacts?: IContacts
   isSouke?: boolean
   isShihan?: boolean
   introduction?: Record<Locales, string>
@@ -89,8 +89,8 @@ export interface IClass {
   dojo: IDojo
   sensei: ISensei
   art: Art
-  enrollmentFee: number
-  monthlyFee: number
+  enrollmentFee?: number
+  monthlyFee?: number
   schedules: IClassSchedule[]
   experimental: boolean
   details?: Record<Locales, string>

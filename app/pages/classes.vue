@@ -1,7 +1,7 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
 const dataStore = useDataStore()
-const { showTips, CLASSES } = storeToRefs(dataStore)
+const { CLASSES } = storeToRefs(dataStore)
 
 useSeoMeta({ title: t('pages.classes.title') })
 
@@ -15,21 +15,18 @@ function getFormattedTime(schedule: IClassSchedule) {
 
 <template>
   <div class="page">
-    <div class="container-content bg-white">
-      <div class="wrapper-content wrapper-desktop">
-        <h1>{{ $t('pages.classes.title') }}</h1>
-        <span v-if="showTips" class="element-description">
-          Um aviso sobre a escola ter diferentes filiais, cada uma com seus próprios senseis...
-        </span>
-        <p>Nam suscipit eu elit nec tempus. Suspendisse suscipit a elit at consequat. Integer purus metus, finibus ac enim et, dignissim cursus arcu.</p>
-        <p>Donec cursus consequat nibh, sed aliquam massa rutrum sed. Vivamus posuere ut tellus eu tincidunt. In ultricies orci.</p>
-        <span v-if="showTips" class="element-description">
-          Lista todos os dojos e os detalhes das aulas...
-        </span>
-      </div>
-    </div>
-    <div v-for="item in CLASSES" :key="item.id" class="container-content odd:bg-white">
-      <div class="wrapper-content wrapper-desktop">
+    <ContentContainer :highlighted="true">
+      <ContentWrapper :desktop-wrapper="true">
+        <h1 class="content-title">
+          {{ $t('pages.classes.subtitle') }}
+        </h1>
+        <p class="content-body">
+          {{ $t('pages.classes.description') }}
+        </p>
+      </ContentWrapper>
+    </ContentContainer>
+    <ContentContainer v-for="(item, index) in CLASSES" :key="item.id" :highlighted="index % 2 !== 0">
+      <ContentWrapper :desktop-wrapper="true">
         <div class="flex flex-col gap-4 lg:grid lg:grid-cols-3 lg:gap-8">
           <div class="flex flex-col gap-4 lg:gap-6">
             <span class="art">
@@ -39,15 +36,15 @@ function getFormattedTime(schedule: IClassSchedule) {
               {{ $t(`arts.${item.art}.description`) }}
             </span>
             <div class="flex flex-col">
-              <span class="fee">
+              <span v-if="item.enrollmentFee" class="fee">
                 {{ $t('pages.classes.enrollment') }}
                 <span class="fee-price">R${{ item.enrollmentFee }},00</span>
               </span>
-              <span class="fee">
+              <span v-if="item.monthlyFee" class="fee">
                 {{ $t('pages.classes.monthly') }}
                 <span class="fee-price">R${{ item.monthlyFee }},00</span>
               </span>
-              <span v-if="item.details" class="fee italic">
+              <span v-if="item.details?.[locale]" class="fee italic">
                 {{ item.details?.[locale] }}
               </span>
             </div>
@@ -79,11 +76,17 @@ function getFormattedTime(schedule: IClassSchedule) {
               <span class="sensei-name">
                 {{ $t('general.sensei', { name: item.sensei.name }) }}
               </span>
-              <span v-for="phone in item.sensei.contacts.phones" :key="phone" class="contact">
+              <span v-for="phone in item.sensei.contacts?.phones" :key="phone" class="contact">
                 {{ phone }}
               </span>
-              <span v-for="email in item.sensei.contacts.emails" :key="email" class="contact">
+              <span v-for="email in item.sensei.contacts?.emails" :key="email" class="contact">
                 {{ email }}
+              </span>
+              <span v-if="item.sensei.contacts?.socials?.instagram" class="contact">
+                <Icon name="custom:socials-instagram" class="text-2xl" />
+                <NuxtLink :to="`https://www.instagram.com/${item.sensei.contacts?.socials?.instagram}`" target="_blank" class="text-accent font-semibold">
+                  {{ item.sensei.contacts?.socials?.instagram }}
+                </NuxtLink>
               </span>
             </div>
             <NuxtImg
@@ -118,8 +121,8 @@ function getFormattedTime(schedule: IClassSchedule) {
             />
           </div>
         </div>
-      </div>
-    </div>
+      </ContentWrapper>
+    </ContentContainer>
   </div>
 </template>
 
@@ -141,7 +144,7 @@ function getFormattedTime(schedule: IClassSchedule) {
 }
 
 .contact {
-  @apply text-lg lg:text-xl;
+  @apply flex items-center gap-1 lg:gap-2 text-lg lg:text-xl;
 }
 
 .art {

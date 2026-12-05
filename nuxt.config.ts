@@ -3,7 +3,7 @@ import { createResolver } from 'nuxt/kit'
 
 const { resolve } = createResolver(import.meta.url)
 
-const DISABLED_PAGES = ['about', 'classes', 'gallery']
+const DISABLED_PAGES = ['about', 'gallery']
 
 function removeDisabled(pages: NuxtPage[]) {
   for (let i = pages.length - 1; i >= 0; i--) {

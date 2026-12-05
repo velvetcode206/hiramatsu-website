@@ -122,9 +122,11 @@ pages:
       benefits: |-
         Doryu promotes flexibility, coordination, concentration, and body awareness. It also works on relaxation, spontaneity, breathing, and emotional balance, providing a path toward the integration of body and mind.
   classes:
+    title: Classes
+    subtitle: Where to Practice
+    description: Our school has several branches, each with its own team of senseis and a specific class schedule. Explore our locations, check out the available martial arts classes, and meet the senseis responsible for each branch.
     enrollment: 'Enrollment fee:'
     monthly: 'Monthly fee:'
-    title: Classes
     schedule: '{weekday} ({classType})'
     time: 'Time: {time}'
     experimental: Come and try a class!
