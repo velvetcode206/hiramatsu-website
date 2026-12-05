@@ -123,6 +123,8 @@ pages:
         O Doryu estimula a flexibilidade, coordenação, concentração e consciência corporal. Também trabalha o relaxamento, a espontaneidade, a respiração e o equilíbrio emocional, proporcionando um caminho de integração entre corpo e mente.
   classes:
     title: Turmas
+    subtitle: Onde Praticar
+    description: A nossa escola conta com diversas filiais, cada uma com sua própria equipe de senseis e uma programação de aulas específica. Conheça nossas unidades, confira as modalidades disponíveis e descubra quem são os senseis responsáveis por cada filial.
     enrollment: 'Matrícula:'
     monthly: 'Mensalidade:'
     schedule: '{weekday} ({classType})'

@@ -15,10 +15,10 @@ const links: ILink[] = [
     to: 'arts',
     name: 'arts',
   },
-  // {
-  //   to: 'classes',
-  //   name: 'classes',
-  // },
+  {
+    to: 'classes',
+    name: 'classes',
+  },
   // {
   //   to: 'gallery',
   //   name: 'gallery',
